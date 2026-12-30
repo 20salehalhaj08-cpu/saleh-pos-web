@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SALEH POS</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{font-family:-apple-system,system-ui,sans-serif;background:#f6f6f6;padding-bottom:180px}
+.header{background:#111;color:#fff;padding:18px 16px 14px;text-align:center;position:sticky;top:0;z-index:10}
+.header h1{font-size:24px;letter-spacing:1px}
+.header p{font-size:13px;opacity:.7;margin-top:3px}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:12px 12px 4px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{white-space:nowrap;background:#fff;border:2px solid #eee;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer}
+.cat.active{background:#111;color:#fff;border-color:#111}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px}
+.card{background:#fff;border-radius:18px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+.card img{width:100%;height:130px;object-fit:cover;display:block}
+.card-body{padding:10px}
+.card-body h3{font-size:15px;line-height:1.3;min-height:38px}
+.price{color:#e67e22;font-weight:900;font-size:16px;margin:6px 0 8px}
+.add{width:100%;background:#111;color:#fff;border:none;padding:12px;border-radius:12px;font-size:16px;font-weight:800}
+.add:active{transform:scale(.97);background:#e67e22}
+.cart{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:2px solid #eee;padding:12px 14px 18px;z-index:20}
+.cart-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.cart-top b{font-size:17px}
+.cart-items{font-size:13px;color:#666;max-height:55px;overflow-y:auto;margin-bottom:10px;line-height:1.7}
+.cart-btns{display:flex;gap:10px}
+.checkout{flex:2;background:#27ae60;color:#fff;border:none;padding:15px;border-radius:14px;font-size:17px;font-weight:900}
+.clear{flex:1;background:#ffeaea;color:#e74c3c;border:none;padding:15px;border-radius:14px;font-size:15px;font-weight:800}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🍔 SALEH POS</h1>
+  <p>مطعم صالح - اطلب بسرعة</p>
+</div>
+
+<div class="cats" id="cats"></div>
+<div class="grid" id="grid"></div>
+
+<div class="cart">
+  <div class="cart-top"><b>🛒 السلة</b><b id="total">0 L.L</b></div>
+  <div class="cart-items" id="cartItems">السلة فاضية - اختار شي</div>
+  <div class="cart-btns">
+    <button class="checkout" onclick="checkout()">تأكيد الطلب ✅</button>
+    <button class="clear" onclick="clearCart()">مسح</button>
+  </div>
+</div>
+
+<script>
+const menu=[
+{name:"برغر لحم",price:250000,cat:"برغر",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=500&q=80"},
+{name:"برغر دجاج",price:200000,cat:"برغر",img:"https://images.unsplash.com/photo-1603064752734-4c48eff53d05?w=500&q=80"},
+{name:"بيتزا مارغريتا",price:300000,cat:"بيتزا",img:"https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=500&q=80"},
+{name:"بيتزا خضار",price:280000,cat:"بيتزا",img:"https://images.unsplash.com/photo-1511689660979-10d2b1aada49?w=500&q=80"},
+{name:"بطاطا مقلية",price:100000,cat:"اضافات",img:"https://images.unsplash.com/photo-1573080496219-bb080dd4f877?w=500&q=80"},
+{name:"شاورما",price:220000,cat:"سندويش",img:"https://images.unsplash.com/photo-1529006557810-274b9b2fc783?w=500&q=80"},
+{name:"بيبسي",price:50000,cat:"مشروبات",img:"https://images.unsplash.com/photo-1629203851122-3726ecdf080e?w=500&q=80"},
+{name:"عصير برتقال",price:80000,cat:"مشروبات",img:"https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500&q=80"},
+];
+let cart={};
+let activeCat="الكل";
+function renderCats(){
+  let cats=["الكل",...new Set(menu.map(m=>m.cat))];
+  document.getElementById("cats").innerHTML=cats.map(c
